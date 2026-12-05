@@ -1,0 +1,102 @@
+# Gera o Akme-Agon para Windows de forma pública e automática.
+# Roda quando uma tag "v..." é criada (ao publicar um release) ou manualmente.
+name: Build Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write       # anexar arquivos ao release
+  id-token: write       # atestação de origem (build provenance)
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas
+        run: python -m pip install pyinstaller pywebview
+
+      - name: Compilar
+        run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name Akme-Agon --icon icon.ico --add-data "index.html;." app.py
+
+      - name: Compactar e gerar SHA-256
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\Akme-Agon -DestinationPath Akme-Agon-windows.zip
+          $h = (Get-FileHash Akme-Agon-windows.zip -Algorithm SHA256).Hash.ToLower()
+          "$h  Akme-Agon-windows.zip" | Out-File -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+
+      - name: Atestação de origem
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: Akme-Agon-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Akme-Agon-windows
+          path: |
+            Akme-Agon-windows.zip
+            SHA256SUMS.txt
+
+      - name: Anexar ao release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            Akme-Agon-windows.zip
+            SHA256SUMS.txt
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas
+        run: python -m pip install pyinstaller
+
+      - name: "Compilar (sem pywebview, abre no navegador)"
+        run: python -m PyInstaller --noconfirm --clean --onefile --name Akme-Agon --add-data "index.html:." app.py
+
+      - name: Empacotar e gerar SHA-256
+        run: |
+          mkdir pacote
+          cp dist/Akme-Agon icon.png instalar-linux.sh pacote/
+          chmod +x pacote/Akme-Agon pacote/instalar-linux.sh
+          tar -czf Akme-Agon-linux.tar.gz -C pacote .
+          sha256sum Akme-Agon-linux.tar.gz | tee SHA256SUMS-linux.txt
+
+      - name: Atestação de origem
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: Akme-Agon-linux.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Akme-Agon-linux
+          path: |
+            Akme-Agon-linux.tar.gz
+            SHA256SUMS-linux.txt
+
+      - name: Anexar ao release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            Akme-Agon-linux.tar.gz
+            SHA256SUMS-linux.txt
