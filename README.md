@@ -1,11 +1,6 @@
-[README.md](https://github.com/user-attachments/files/35897432/README.md)
 
-# Akme-Agon
-
-> Controle suas horas de estudo, bata suas metas e acompanhe sua evolução.
-
-<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a9757239-f6ab-4ae1-98a1-20da14092703" />
-
+![Tela do Akme-Agon](<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a9757239-f6ab-4ae1-98a1-20da14092703" />
+)
 
 ## O que é o Akme-Agon?
 
@@ -25,18 +20,72 @@ Com ele, você registra quanto tempo estudou, acompanha o avanço da meta do mê
 
 ## Como usar o Akme-Agon
 
-**Requisito:** ter o [Python 3](https://www.python.org/downloads/) instalado. No Windows, marque a opção "Add Python to PATH" durante a instalação.
+O Akme-Agon é um programa de desktop para **Windows**. Não precisa instalar nada além dele.
 
-1. Baixe a versão beta e extraia a pasta `.zip`.
-2. Dentro da pasta, clique no arquivo **`iniciar`**.
-3. Vai abrir uma janela do **CMD**, e o site abre no navegador em `http://localhost:8765`.
-4. **Não feche o CMD enquanto estiver usando o site.** Ele é o responsável por atualizar o seu progresso no banco de dados local. Se for fechado, nada é salvo.
-5. Ao terminar de usar, feche o CMD.
-6. Caso você tenha instalado o aplicativo na sua maquina (versão 3.0) então o CDM não abrirá, e o progresso será salvo automáticamente no seu pc.
+1. Na aba [Releases](https://github.com/davidpedreira23/-Akme-Agon/releases), baixe o arquivo `Akme-Agon-windows.zip`.
+2. Extraia o zip (botão direito, **Extrair tudo**) e abra a pasta `Akme-Agon`. Não execute o programa de dentro do zip.
+3. Dê dois cliques em `Akme-Agon.exe`.
+4. O Akme-Agon abre em uma janela própria. **Não é preciso deixar nenhum CMD aberto**.
+5. Para sair, basta fechar a janela. Tudo o que você registrou já foi salvo.
+
+**Observações**
+
+- Na primeira abertura, o Windows ou o antivírus pode avisar que o arquivo é novo e desconhecido. Isso é comum em programas pequenos e independentes.
+- O programa usa o WebView2 da Microsoft, que já vem no Windows 11 e na maioria dos Windows 10 atualizados.
+- O app pode levar alguns segundos para abrir.
 
 ### Onde ficam os meus dados?
 
-Tudo é salvo no arquivo `estudo.db`, na mesma pasta do programa, e continua lá depois de fechar o navegador ou desligar o computador. Para fazer um backup, basta copiar esse arquivo.
+Tudo é salvo em um banco de dados local (SQLite), no arquivo:
+
+```
+%APPDATA%\Akme-Agon\estudo.db
+```
+
+Para abrir essa pasta, aperte `Win + R`, digite `%APPDATA%\Akme-Agon` e confirme. Os dados continuam lá depois de fechar o programa, desligar o computador ou mover o `.exe` de lugar.
+
+- **Backup:** copie o arquivo `estudo.db`. Na aba **Matérias** também há um backup em texto, com os botões "Gerar backup" e "Restaurar".
+- **Trazer dados da versão antiga** (a que usava o arquivo `iniciar`): coloque o `estudo.db` antigo na mesma pasta do `Akme-Agon.exe` antes de abrir o programa pela primeira vez. Ele é importado automaticamente.
+
+## Segurança e transparência
+
+O Akme-Agon foi pensado para ser fácil de verificar:
+
+- **Seus dados ficam só no seu computador.** Não há conta, login, anúncios nem envio de informações para a internet. O programa conversa apenas com ele mesmo (`127.0.0.1`), e a interface inteira está em `index.html`, sem nenhum recurso externo.
+- **Código aberto (MIT).** Tudo o que o programa faz pode ser lido neste repositório.
+- **O download é compilado em público.** O arquivo da aba Releases é gerado automaticamente pelo GitHub Actions a partir do código deste repositório (veja `.github/workflows/build.yml`). Cada release traz o `SHA256SUMS.txt` e uma atestação de origem.
+
+### Como conferir o que você baixou
+
+1. **Impressão digital (SHA-256).** No PowerShell, na pasta do download:
+   ```
+   Get-FileHash Akme-Agon-windows.zip -Algorithm SHA256
+   ```
+   O resultado deve ser igual ao do arquivo `SHA256SUMS.txt` do release.
+2. **Origem do arquivo.** Com o [GitHub CLI](https://cli.github.com/) instalado:
+   ```
+   gh attestation verify Akme-Agon-windows.zip -R davidpedreira23/-Akme-Agon
+   ```
+   Se der certo, o arquivo foi realmente gerado por este repositório.
+3. **Antivírus.** Resultado da análise no VirusTotal: *(link a adicionar)*.
+
+### Por que o Windows mostra um aviso?
+
+O Akme-Agon ainda **não tem assinatura digital**, e o Windows (SmartScreen) avisa sobre qualquer programa novo e pouco baixado. Para abrir:
+
+- No navegador, ao baixar: clique em **Manter** e depois em **Manter mesmo assim**.
+- Ao abrir o programa, o Windows mostra "O Windows protegeu o computador" com apenas o botão **Não executar**. Clique em **Mais informações**, e o botão **Executar assim mesmo** aparece.
+- Para evitar o aviso, antes de extrair o `.zip`, clique nele com o botão direito, escolha **Propriedades**, marque **Desbloquear** (se a opção aparecer) e clique em **OK**. Depois extraia normalmente.
+
+Se preferir não executar o `.exe`, dá para rodar direto do código: instale o Python 3, rode `pip install pywebview` e depois `python app.py`.
+
+## Para desenvolvedores: gerar o .exe
+
+Você precisa do [Python 3](https://www.python.org/downloads/) instalado (de preferência 3.12 ou 3.13). Com todos os arquivos do projeto na mesma pasta (`app.py`, `server.py`, `index.html`, `icon.ico` e `build.bat`), dê dois cliques no `build.bat`. O programa pronto fica em `dist\Akme-Agon.exe`.
+
+Os downloads oficiais são gerados pelo GitHub Actions. O `build.bat` serve para compilar no seu próprio computador.
+
+Para rodar sem gerar o `.exe`, use `python app.py` (janela própria) ou `python server.py` (abre no navegador, em `http://localhost:8765`).
 
 ## Significado do nome e da logo
 
@@ -51,8 +100,6 @@ A **logo** é inspirada no escudo e no símbolo dos espartanos, e lembra a letra
 ## Status
 
 Versão **beta**, em desenvolvimento.
-
------
 
 <img width="1918" height="593" alt="image" src="https://github.com/user-attachments/assets/b3650cb8-c77b-40e8-8fbe-bc803efff947" />
 
