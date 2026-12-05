@@ -100,6 +100,10 @@ A **logo** é inspirada no escudo e no símbolo dos espartanos, e lembra a letra
 
 Versão **beta**, em desenvolvimento.
 
+## Compatibilidade
+
+Windows e Linux
+
 <img width="1918" height="593" alt="image" src="https://github.com/user-attachments/assets/b3650cb8-c77b-40e8-8fbe-bc803efff947" />
 
 ----
