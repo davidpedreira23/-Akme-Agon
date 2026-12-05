@@ -63,3 +63,7 @@ Versão **beta**, em desenvolvimento.
 
 <img width="1918" height="908" alt="image" src="https://github.com/user-attachments/assets/66aafaac-09a2-4795-bc35-336cc9010a22" />
 
+---
+
+<img width="2000" height="2000" alt="Akme-Agon_Logo" src="https://github.com/user-attachments/assets/e9fb334a-2e0c-4403-af7f-c5d76e6154e2" />
+
