@@ -1,6 +1,6 @@
 
-![Tela do Akme-Agon](<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a9757239-f6ab-4ae1-98a1-20da14092703" />
-)
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a9757239-f6ab-4ae1-98a1-20da14092703" />
+
 
 ## O que é o Akme-Agon?
 
