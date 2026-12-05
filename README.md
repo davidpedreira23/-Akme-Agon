@@ -96,13 +96,15 @@ Juntos, os dois nomes representam o propósito do Akme-Agon: chegar ao ponto mai
 
 A **logo** é inspirada no escudo e no símbolo dos espartanos, e lembra a letra **A**, inicial de Akme e Agon. Esparta representa o mais alto nível de dedicação, esforço e sacrifício.
 
+## Compatibilidade
+
+Windows e Linux
+
 ## Status
 
 Versão **beta**, em desenvolvimento.
 
-## Compatibilidade
 
-Windows e Linux
 
 <img width="1918" height="593" alt="image" src="https://github.com/user-attachments/assets/b3650cb8-c77b-40e8-8fbe-bc803efff947" />
 
