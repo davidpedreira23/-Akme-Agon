@@ -1,6 +1,5 @@
 
-<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a9757239-f6ab-4ae1-98a1-20da14092703" />
-
+https://github.com/user-attachments/assets/f1a74ff6-a749-4c90-a58c-bee0dac570c7
 
 ## O que é o Akme-Agon?
 
