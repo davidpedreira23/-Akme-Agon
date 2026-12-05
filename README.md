@@ -32,6 +32,7 @@ Com ele, você registra quanto tempo estudou, acompanha o avanço da meta do mê
 3. Vai abrir uma janela do **CMD**, e o site abre no navegador em `http://localhost:8765`.
 4. **Não feche o CMD enquanto estiver usando o site.** Ele é o responsável por atualizar o seu progresso no banco de dados local. Se for fechado, nada é salvo.
 5. Ao terminar de usar, feche o CMD.
+6. Caso você tenha instalado o aplicativo na sua maquina (versão 3.0) então o CDM não abrirá, e o progresso será salvo automáticamente no seu pc.
 
 ### Onde ficam os meus dados?
 
