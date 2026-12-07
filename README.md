@@ -7,7 +7,7 @@ O Akme-Agon é um projeto desenvolvido por mim, David. O início do projeto vem 
 
 Com ele, você registra quanto tempo estudou, acompanha o avanço da meta do mês e da semana, e conquista troféus pelo caminho.
 
-### Funcionalidades
+### Funcionalidades 
 
 - **Cronômetro** para estudar com a contagem de tempo rodando, e **lançamento manual** para registrar dias passados.
 - **Matérias personalizáveis**, com o total de horas de cada uma.
